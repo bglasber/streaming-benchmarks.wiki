@@ -25,6 +25,16 @@ Scroll down to the very bottom, and click on the YSB Storm link. That will take 
 Click on configure in the top-left panel, and scroll down until you hit the execute script:
 [[https://github.com/bglasber/streaming-benchmarks/blob/master/images/storm_config.png|alt=storm_config]]
 
+In this page, you can set the length of the experiment, the number of tuples emitted per second per process per machine and the number of benchmarking processes on said machines, as well as the parallelism level for each of the bolts. The upper limit of tuples that can be emitted per process is around 40,000... setting a number higher than this will result in an error and a failed run. To emit more tuples, you will need to add more processes, which can also be configured. Note that tuple emission and tuple emit process count are per benchmark machine, so increasing these numbers has a 7-fold effect (there are 7 benchmark machines). As you push Storm harder, you will need to first decrease the number of tuples emitted per process and increase the number of processes, and then slowly increase the number of tuples emitted per process until you reach 40,000... and repeat. Increasing too fast will make it difficult to determine where the bottlenecks are because everything will be overloaded.
+
+After making the desired changes, click 'Save'. Then you click 'Build Now' in the upper left pane. This will kick off a build via Sentinel. Sentinel will apply your chosen parameters to the Storm code, kill any running storm jobs, wipe Redis and Kafka, compile the storm code, deploy the job, and start the benchmarking processes. Sentinel will record the parameters you have selected, the storm configuration, and the storm metrics shown in the UI, storing the results as JSON in the stormysb PostgreSQL database on tem125. You can access this using:
+
+```
+$ psql -U postgres stormysb 
+```
+, though this more for an audit trail later and it is simpler to monitor results via the Storm UI, as discussed below. To get a console log for the running job, you can click on the build number while the build is running and click console output, which will show you what Sentinel is doing.
+
+
 ## Monitoring a Run
 
 On the storm machine, you should click on the topology to get further details:
