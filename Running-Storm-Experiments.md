@@ -17,7 +17,7 @@ The Jenkins machine actually launches the benchmark via Sentinel, but the UI mac
 ## Starting a Run
 
 You should log into jenkins using the details I've provided in Slack. Afterwards, you will be faced with a jobs interface:
-
+[[https://github.com/bglasber/streaming-benchmarks/blob/master/images/jenkins_ui.png|alt=jenkins_ui]]
 
 ## Monitoring a Run
 
