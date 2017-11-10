@@ -9,3 +9,12 @@ There are two key machines involved in orchestrating the benchmarks:
 - Storm UI (http://192.168.152.127:8080)
 
 The Jenkins machine actually launches the benchmark via Sentinel, but the UI machine allows you to see performance properties while the machine is running.
+
+## Monitoring a Run
+
+On the storm machine, you should click on the topology to get further details:
+[[https://github.com/bglasber/streaming-benchmarks/blob/master/images/ui_topology.png|alt=ui_topology]]
+
+From here, you can see key breakdown characteristics:
+[[https://github.com/bglasber/streaming-benchmarks/blob/master/images/ui_topology_breakdown.png|alt=ui_topology_breakdown]]
+
