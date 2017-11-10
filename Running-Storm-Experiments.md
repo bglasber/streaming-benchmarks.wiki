@@ -19,6 +19,12 @@ The Jenkins machine actually launches the benchmark via Sentinel, but the UI mac
 You should log into jenkins using the details I've provided in Slack. Afterwards, you will be faced with a jobs interface:
 [[https://github.com/bglasber/streaming-benchmarks/blob/master/images/jenkins_ui.png|alt=jenkins_ui]]
 
+Scroll down to the very bottom, and click on the YSB Storm link. That will take you to this page:
+[[https://github.com/bglasber/streaming-benchmarks/blob/master/images/ysb_storm_job.png|alt=storm_job]]
+
+Click on configure in the top-left panel, and scroll down until you hit the execute script:
+[[https://github.com/bglasber/streaming-benchmarks/blob/master/images/storm_config.png|alt=storm_config]]
+
 ## Monitoring a Run
 
 On the storm machine, you should click on the topology to get further details:
